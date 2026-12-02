@@ -6,6 +6,7 @@ import { connectMongoDB } from './db/connectMongoDB.js';
 import { logger } from './middleware/logger.js';
 import notesRoutes from './routes/notesRoutes.js';
 import { notFoundHandler } from './middleware/notFoundHandler.js';
+import { errors } from 'celebrate';
 import { errorHandler } from './middleware/errorHandler.js';
 
 dotenv.config();
@@ -23,7 +24,8 @@ app.use(notesRoutes);
 // Middleware для неіснуючих маршрутів
 app.use(notFoundHandler);
 
-// Middleware для обробки помилок
+app.use(errors());
+
 app.use(errorHandler);
 
 // Запуск сервера

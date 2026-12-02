@@ -1,5 +1,5 @@
-
 import { Router } from 'express';
+import { celebrate } from 'celebrate';
 
 import {
   getAllNotes,
@@ -8,22 +8,19 @@ import {
   deleteNote,
   updateNote,
 } from '../controllers/notesController.js';
+import {
+  getAllNotesSchema,
+  noteIdSchema,
+  createNoteSchema,
+  updateNoteSchema,
+} from '../validations/notesValidation.js';
 
 const router = Router();
 
-// GET /notes
-router.get('/notes', getAllNotes);
-
-// GET /notes/:noteId
-router.get('/notes/:noteId', getNoteById);
-
-// POST /notes
-router.post('/notes', createNote);
-
-// DELETE /notes/:noteId
-router.delete('/notes/:noteId', deleteNote);
-
-// PATCH /notes/:noteId
-router.patch('/notes/:noteId', updateNote);
+router.get('/notes', celebrate(getAllNotesSchema), getAllNotes);
+router.get('/notes/:noteId', celebrate(noteIdSchema), getNoteById);
+router.post('/notes', celebrate(createNoteSchema), createNote);
+router.delete('/notes/:noteId', celebrate(noteIdSchema), deleteNote);
+router.patch('/notes/:noteId', celebrate(updateNoteSchema), updateNote);
 
 export default router;
